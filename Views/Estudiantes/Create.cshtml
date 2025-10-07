@@ -1,0 +1,94 @@
+﻿@model Tarea_2.Models.clsResgistroTarea
+
+@{
+    ViewBag.Title = "Crear Tarea";
+}
+
+<div class="card p-3 shadow-sm">
+    @using (Html.BeginForm("Create", "Estudiantes", FormMethod.Post, new { id = "CrearTarea", @class = "form-horizontal" }))
+    {
+        @Html.AntiForgeryToken()
+
+        <h4>Registro de Tarea</h4>
+        <hr />
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+        <div class="form-group">
+            <label for="TituloTarea" class="control-label col-md-2">Título de la Tarea</label>
+            <div class="col-md-10">
+                <input type="text" name="TituloTarea" id="TituloTarea" class="form-control" />
+                <span class="text-danger">@Html.ValidationMessageFor(m => m.TituloTarea)</span>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="Descripcion" class="control-label col-md-2">Descripción</label>
+            <div class="col-md-10">
+                <textarea name="Descripcion" id="Descripcion" class="form-control"></textarea>
+                <span class="text-danger">@Html.ValidationMessageFor(m => m.Descripcion)</span>
+            </div>
+        </div>
+
+        @*<div class="form-group">
+                <label for="Lenguajes" class="control-label col-md-2">Lenguajes</label>
+                <div class="col-md-10">
+                    <input type="text" name="Lenguajes" id="Lenguajes" class="form-control" />
+                    <span class="text-danger">@Html.ValidationMessageFor(m => m.Lenguajes)</span>
+                </div>
+            </div>*@
+
+        <div class="form-group">
+            <label for="Lenguajes" class="control-label col-md-2">Lenguaje</label>
+            <div class="col-md-10">
+                <select name="Lenguajes" id="Lenguajes" class="form-select" required>
+                    <option value="">Seleccione un lenguaje</option>
+                    <option value="C#">C#</option>
+                    <option value="JavaScript">JavaScript</option>
+                    <option value="Java">Java</option>
+                    <option value="C++">C++</option>
+                </select>
+                <span class="text-danger">@Html.ValidationMessageFor(m => m.Lenguajes)</span>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="UrlRopo" class="control-label col-md-2">URL del Repositorio</label>
+            <div class="col-md-10">
+                <input type="text" name="UrlRopo" id="UrlRopo" class="form-control" />
+                <span class="text-danger">@Html.ValidationMessageFor(m => m.UrlRopo)</span>
+            </div>
+        </div>
+
+        @*<div class="form-group">
+                <label for="Categorias" class="control-label col-md-2">Categorías</label>
+                <div class="col-md-10">
+                    <input type="text" name="Categorias" id="Categorias" class="form-control" />
+                    <span class="text-danger">@Html.ValidationMessageFor(m => m.Categorias)</span>
+                </div>
+            </div>*@
+
+        <div class="form-group">
+            <label for="Categorias" class="control-label col-md-2">Categoría</label>
+            <div class="col-md-10">
+                <select name="Categorias" id="Categorias" class="form-select" required>
+                    <option value="">Seleccione una categoría</option>
+                    <option value="Consola">Consola</option>
+                    <option value="Web">Web</option>
+                    <option value="API">API</option>
+                </select>
+                <span class="text-danger">@Html.ValidationMessageFor(m => m.Categorias)</span>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <input type="submit" value="Registrar Tarea" class="btn btn-primary" />
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script src="~/Scripts/ValidarCrearTarea.js"></script>
+    <script src="~/Scripts/CrearTareaAjax.js"></script>
+}

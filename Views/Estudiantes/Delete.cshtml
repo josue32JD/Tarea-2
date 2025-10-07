@@ -1,0 +1,21 @@
+﻿@model Tarea_2.Models.clsResgistroTarea
+
+@{
+    ViewBag.Title = "Eliminar Tarea";
+}
+
+<h4>Eliminar tarea</h4>
+
+<div class="card p-3 shadow-sm">
+    <h4>¿Deseas eliminar esta tarea?</h4>
+    <p><strong>Título:</strong> @Model.TituloTarea</p>
+    <p><strong>Descripción:</strong> @Model.Descripcion</p>
+    <p><strong>Autor:</strong> @Model.Estudiante</p>
+
+    <button id="btnEliminar" class="btn btn-danger mt-2" data-id="@Model.Id">Eliminar tarea</button>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script src="~/Scripts/DeleteAjax.js"></script>
+}

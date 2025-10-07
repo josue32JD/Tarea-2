@@ -1,0 +1,70 @@
+﻿@model Tarea_2.Models.clsResgistroTarea
+
+@{
+    ViewBag.Title = "Comentar y Calificar Tarea";
+    var usuarioActual = Session["usuario"] as string;
+    bool esAutor = usuarioActual == Model.Estudiante;
+}
+
+<h4>@Model.TituloTarea</h4>
+<hr />
+
+<div class="card p-3 shadow-sm mb-4">
+    <h4>Detalles de la tarea</h4>
+    <p><strong>Descripción:</strong> @Model.Descripcion</p>
+    <p><strong>Lenguajes:</strong> @Model.Lenguajes</p>
+    <p><strong>Categoría:</strong> @Model.Categorias</p>
+    <p><strong>Autor:</strong> @Model.Estudiante</p>
+    <p><strong>Promedio actual:</strong> <span id="promedio">@Model.CalificacionPromedio</span> / 5 ⭐</p>
+    @if (!string.IsNullOrEmpty(Model.UrlRopo))
+    {
+        <p><a href="@Model.UrlRopo" target="_blank" class="btn btn-outline-primary">Ver repositorio</a></p>
+    }
+</div>
+
+@if (!esAutor)
+{
+    <div class="card p-3 shadow-sm mb-4">
+        <h4>Agregar comentario y calificación</h4>
+        <form id="formComentar" data-idtarea="@Model.Id">
+            <div class="form-group">
+                <label for="textoComentario">Comentario</label>
+                <textarea id="textoComentario" class="form-control" placeholder="Escribe tu comentario..." rows="3"></textarea>
+            </div>
+
+            <div class="form-group mt-2">
+                <label for="calificacion">Calificación (1 a 5)</label>
+                <input type="number" id="calificacion" class="form-control" min="1" max="5" placeholder="Ejemplo: 4" />
+            </div>
+
+            <button type="submit" class="btn btn-success mt-3">Enviar comentario</button>
+        </form>
+    </div>
+}
+
+<div class="card p-3 shadow-sm">
+    <h4>Comentarios recientes</h4>
+    <div id="listaComentarios">
+        @if (Model.Comentarios != null && Model.Comentarios.Count > 0)
+        {
+            foreach (var comentario in Model.Comentarios.OrderByDescending(c => c.Fecha))
+            {
+                <div class="border-bottom mb-2 pb-2">
+                    <strong>@comentario.Estudiante</strong>
+                    <span class="text-muted">(@comentario.Fecha.ToString("dd/MM/yyyy HH:mm"))</span>
+                    <p>@comentario.Texto</p>
+                </div>
+            }
+        }
+        else
+        {
+            <p class="text-muted">Aún no hay comentarios para esta tarea.</p>
+        }
+    </div>
+</div>
+
+@section Scripts {
+   
+    <script src="~/Scripts/ValidarComentarCalificar.js"></script>
+    <script src="~/Scripts/ComentarCalificarAjax.js"></script>
+}

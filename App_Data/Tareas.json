@@ -1,0 +1,82 @@
+[
+  {
+    "Id": 1,
+    "TituloTarea": "Tarea 1 Desarrollo software",
+    "Descripcion": "Tarea hecha en visual studio 2022",
+    "Lenguajes": "C#",
+    "UrlRopo": "www.tarea.com",
+    "Categorias": "API",
+    "Estudiante": "josue32",
+    "Calificaciones": [],
+    "Comentarios": [],
+    "CalificacionPromedio": 0.0
+  },
+  {
+    "Id": 2,
+    "TituloTarea": "Tarea 1 Desarrollo software",
+    "Descripcion": "Tarea hecha en visual studio 2022",
+    "Lenguajes": "JavaScript",
+    "UrlRopo": "www.tarea.com",
+    "Categorias": "Consola",
+    "Estudiante": "andrea32",
+    "Calificaciones": [
+      5.0,
+      4.0,
+      4.0
+    ],
+    "Comentarios": [
+      {
+        "Id": 1,
+        "Estudiante": "josue32",
+        "Texto": "Excelente trabajo Andrea",
+        "Fecha": "2025-10-06T16:30:33.8453624-06:00"
+      },
+      {
+        "Id": 3,
+        "Estudiante": "ana32",
+        "Texto": "Bien hecho",
+        "Fecha": "2025-10-06T16:31:04.8197177-06:00"
+      },
+      {
+        "Id": 3,
+        "Estudiante": "joel32",
+        "Texto": "10 de 10",
+        "Fecha": "2025-10-06T16:31:48.7222681-06:00"
+      }
+    ],
+    "CalificacionPromedio": 4.33
+  },
+  {
+    "Id": 3,
+    "TituloTarea": "Tarea 1 Desarrollo software",
+    "Descripcion": "Tarea de c++ con archivos Json",
+    "Lenguajes": "C++",
+    "UrlRopo": "www.tarea.com",
+    "Categorias": "Consola",
+    "Estudiante": "joel32",
+    "Calificaciones": [
+      5.0
+    ],
+    "Comentarios": [
+      {
+        "Id": 1,
+        "Estudiante": "josue32",
+        "Texto": "10 de 10 a sus tarea excelente",
+        "Fecha": "2025-10-06T16:47:53.5705636-06:00"
+      }
+    ],
+    "CalificacionPromedio": 5.0
+  },
+  {
+    "Id": 4,
+    "TituloTarea": "Tarea 2 Desarrollo software",
+    "Descripcion": "hola como estas ",
+    "Lenguajes": "C#",
+    "UrlRopo": "www.tarea.com",
+    "Categorias": "Web",
+    "Estudiante": "ana32",
+    "Calificaciones": [],
+    "Comentarios": [],
+    "CalificacionPromedio": 0.0
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "Id": 1,
+    "NombreCompleto": "josue aguirre",
+    "NombreUsuario": "josue32",
+    "Contrasena": "hola"
+  },
+  {
+    "Id": 2,
+    "NombreCompleto": "andrea aguirre",
+    "NombreUsuario": "andrea32",
+    "Contrasena": "hola"
+  },
+  {
+    "Id": 3,
+    "NombreCompleto": "joel corrales",
+    "NombreUsuario": "joel32",
+    "Contrasena": "hola"
+  },
+  {
+    "Id": 4,
+    "NombreCompleto": "ana hernandez",
+    "NombreUsuario": "ana32",
+    "Contrasena": "hola"
+  },
+  {
+    "Id": 5,
+    "NombreCompleto": "josue aguirre",
+    "NombreUsuario": "daniel32",
+    "Contrasena": "hola"
+  }
+]

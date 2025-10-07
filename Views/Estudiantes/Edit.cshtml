@@ -1,0 +1,59 @@
+﻿@model Tarea_2.Models.clsResgistroTarea
+
+@{
+    ViewBag.Title = "Editar Tarea";
+}
+
+<h4>Editar tarea</h4>
+
+<div class="card p-3 shadow-sm">
+    <form id="formEditar">
+        <input type="hidden" id="IdTarea" value="@Model.Id" />
+
+        <div class="form-group mb-2">
+            <label for="Titulo">Título</label>
+            <input type="text" id="Titulo" class="form-control" value="@Model.TituloTarea" />
+        </div>
+
+        <div class="form-group mb-2">
+            <label for="Descripcion">Descripción</label>
+            <textarea id="Descripcion" class="form-control" rows="3">@Model.Descripcion</textarea>
+        </div>
+
+        <div class="form-group mb-2">
+            <label for="Lenguajes">Lenguaje</label>
+            <select name="Lenguajes" id="Lenguajes" class="form-select" required>
+                <option value="">Seleccione un lenguaje</option>
+                <option value="C#" @(Model.Lenguajes == "C#" ? "selected" : "")>C#</option>
+                <option value="JavaScript" @(Model.Lenguajes == "JavaScript" ? "selected" : "")>JavaScript</option>
+                <option value="Java" @(Model.Lenguajes == "Java" ? "selected" : "")>Java</option>
+                <option value="C++" @(Model.Lenguajes == "C++" ? "selected" : "")>C++</option>
+            </select>
+            <span class="text-danger">@Html.ValidationMessageFor(m => m.Lenguajes)</span>
+        </div>
+
+        <div class="form-group mb-2">
+            <label for="UrlRopo">URL Repositorio</label>
+            <input type="text" id="UrlRopo" class="form-control" value="@Model.UrlRopo" />
+        </div>
+
+        <div class="form-group mb-2">
+            <label for="Categorias">Categoría</label>
+            <select name="Categorias" id="Categorias" class="form-select" required>
+                <option value="">Seleccione una categoría</option>
+                <option value="Consola" @(Model.Categorias == "Consola" ? "selected" : "")>Consola</option>
+                <option value="Web" @(Model.Categorias == "Web" ? "selected" : "")>Web</option>
+                <option value="API" @(Model.Categorias == "API" ? "selected" : "")>API</option>
+            </select>
+            <span class="text-danger">@Html.ValidationMessageFor(m => m.Categorias)</span>
+        </div>
+
+        <button type="submit" class="btn btn-success mt-2">Guardar cambios</button>
+    </form>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script src="~/Scripts/ValidarEdita.js"></script>
+    <script src="~/Scripts/EditarAjax.js"></script>
+}

@@ -1,0 +1,51 @@
+﻿@model Tarea_2.Models.clsUsuario
+
+@{
+    ViewBag.Title = "Registro de Usuario";
+}
+
+<div class="card p-3 shadow-sm">
+    @using (Html.BeginForm("Create", "Usuarios", FormMethod.Post, new { id = "FormularioRegistro", @class = "form-horizontal" }))
+    {
+        @Html.AntiForgeryToken()
+
+        <hr />
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+        <div class="form-group">
+            <label for="NombreCompleto" class="control-label col-md-2">Nombre completo</label>
+            <div class="col-md-10">
+                <input type="text" name="NombreCompleto" id="NombreCompleto" class="form-control" />
+                <span class="text-danger">@Html.ValidationMessageFor(m => m.NombreCompleto)</span>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="NombreUsuario" class="control-label col-md-2">Nombre de usuario</label>
+            <div class="col-md-10">
+                <input type="text" name="NombreUsuario" id="NombreUsuario" class="form-control" />
+                <span class="text-danger">@Html.ValidationMessageFor(m => m.NombreUsuario)</span>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="Contrasena" class="control-label col-md-2">Contraseña</label>
+            <div class="col-md-10">
+                <input type="password" name="Contrasena" id="Contrasena" class="form-control" />
+                <span class="text-danger">@Html.ValidationMessageFor(m => m.Contrasena)</span>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <input type="submit" value="Registrar" class="btn btn-primary" />
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script src="~/Scripts/UsuariosValidaciones.js"></script>
+    <script src="~/Scripts/UsuariosAjax.js"></script>
+}
